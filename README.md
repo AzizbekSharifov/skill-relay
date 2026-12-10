@@ -1,5 +1,10 @@
 # Skill Relay
 
+<p align="center">
+  <a href=".github/assets/skill-relay-demo.mp4"><img src=".github/assets/demo.webp" width="760" alt="Skill Relay demo: a participant on a laptop asks for help, another on a phone sees it live, offers help, and both get a place to meet once it is accepted."></a>
+</p>
+<p align="center"><sub>Real screens from the app, two participants. <a href=".github/assets/skill-relay-demo.mp4">Watch the full 45-second demo</a>.</sub></p>
+
 Stuck? Pass it to someone who knows. A live board for Supabase Builder Day: Seoul where participants post what they need help with or what they can help with, request a connection, and meet in person.
 
 Built with Next.js (App Router), Tailwind CSS and Supabase (Postgres, Row Level Security, Realtime, anonymous auth).
