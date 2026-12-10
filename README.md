@@ -7,7 +7,7 @@ Built with Next.js (App Router), Tailwind CSS and Supabase (Postgres, Row Level 
 ## Setup
 
 1. Create a Supabase project.
-2. Run `supabase/migrations/20261210000000_init.sql` in the SQL Editor. It creates the tables, RLS policies, column grants and adds `posts` and `connections` to the `supabase_realtime` publication.
+2. Run the files in `supabase/migrations` in order in the SQL Editor. They create the tables, RLS policies, column grants, and add `posts` and `connections` to the `supabase_realtime` publication.
 3. Authentication > Sign In / Providers: enable "Allow anonymous sign-ins".
 4. Authentication > Rate Limits: raise the anonymous sign-in limit (default 30 per hour per IP). Event Wi-Fi shares one IP.
 5. Copy `.env.example` to `.env.local` and fill in the project URL and publishable key (Project Settings > API Keys).

@@ -20,7 +20,7 @@ const COPY: Record<SetupProblem, { title: string; steps: string[] }> = {
   },
   schema: {
     title: "Database tables are missing",
-    steps: ["Run supabase/migrations/20261210000000_init.sql in the Supabase SQL Editor, then reload."],
+    steps: ["Run the SQL files in supabase/migrations, in order, in the Supabase SQL Editor, then reload."],
   },
   other: { title: "Could not start your session", steps: ["Check your connection and reload the page."] },
 };
