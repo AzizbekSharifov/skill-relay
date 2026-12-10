@@ -4,7 +4,8 @@ import { mkdir, writeFile } from "node:fs/promises";
 
 const APP = process.env.APP_URL ?? "http://localhost:3000";
 const OUT = new URL("../captures/", import.meta.url);
-const HIDE_DEV = "nextjs-portal { display: none !important; }";
+// Hide the dev badge; extra padding lets short feeds scroll to the top.
+const HIDE_DEV = "nextjs-portal { display: none !important; } body { padding-bottom: 100vh; }";
 
 const browser = await chromium.launch();
 const desk = await (await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 })).newPage();
@@ -91,6 +92,13 @@ await phone.getByText("Go find Minji").waitFor({ timeout: 15000 });
 await phone.waitForTimeout(5500); // let the toast clear
 await shot(desk, "desk-connected");
 await shot(phone, "phone-connected");
+
+// Close the post so later runs start from a clean feed.
+await desk.keyboard.press("Escape");
+const own = desk.locator(`#${postId}`);
+await own.getByRole("button", { name: "Close", exact: true }).click();
+await own.getByRole("button", { name: "Close post" }).click();
+await own.waitFor({ state: "detached" });
 
 await writeFile(new URL("meta.json", OUT), JSON.stringify(meta, null, 2));
 await browser.close();
