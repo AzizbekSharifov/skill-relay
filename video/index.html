@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Human API demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=block" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #f7f7f4; --surface: #fff; --ink: #181b19; --muted: #69716c; --line: #e3e7e3;
+    --accent: #315ceb; --accent-soft: #eaf0ff; --live: #16845b;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+  body { font-family: Geist, system-ui, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+  .mono { font-family: "Geist Mono", ui-monospace, monospace; text-transform: uppercase; letter-spacing: 0.08em; }
+  .abs { position: absolute; }
+  .scene { position: absolute; inset: 0; opacity: 0; }
+  .grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 80px 80px; opacity: 0.45;
+    mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+  }
+  .frame-label { position: absolute; top: 48px; left: 110px; font-size: 18px; color: var(--muted); }
+  .logo { display: inline-flex; align-items: center; justify-content: center; background: var(--ink); color: #fff; font-family: "Geist Mono"; font-weight: 600; }
+
+  #type { left: 0; right: 0; top: 440px; text-align: center; font-size: 104px; font-weight: 600; letter-spacing: -0.04em; }
+  #caret { display: inline-block; width: 6px; height: 96px; background: var(--accent); vertical-align: -12px; margin-left: 6px; }
+
+  .bubble {
+    position: absolute; left: 0; top: 0; padding: 18px 24px; background: var(--surface); border: 1px solid var(--line);
+    border-radius: 18px 18px 18px 6px; font-size: 28px; white-space: nowrap; box-shadow: 0 10px 30px -18px rgba(24, 27, 25, 0.35);
+  }
+  .bubble .who { font-family: "Geist Mono"; font-size: 15px; color: var(--muted); display: block; margin-bottom: 6px; letter-spacing: 0.06em; }
+  #lost { left: 0; right: 0; top: 470px; text-align: center; font-size: 120px; font-weight: 600; letter-spacing: -0.045em; }
+
+  #brand { left: 0; right: 0; top: 300px; display: flex; justify-content: center; align-items: center; gap: 28px; }
+  #brand .logo { width: 120px; height: 120px; font-size: 48px; border-radius: 24px; }
+  #brand .name { font-size: 96px; font-weight: 600; letter-spacing: -0.04em; }
+  #headline { left: 0; right: 0; top: 540px; text-align: center; font-size: 72px; font-weight: 600; letter-spacing: -0.035em; line-height: 1.1; }
+  #headline .w { display: inline-block; margin: 0 0.12em; }
+
+  .window { position: absolute; left: 110px; top: 130px; width: 1120px; border-radius: 16px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 40px 80px -40px rgba(24, 27, 25, 0.35); }
+  .chrome { height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 16px; border-bottom: 1px solid var(--line); background: #fbfbf9; }
+  .chrome i { width: 12px; height: 12px; border-radius: 50%; background: #dfe3df; }
+  .chrome .url { margin-left: 18px; font-family: "Geist Mono"; font-size: 14px; color: var(--muted); }
+  .screen { position: relative; overflow: hidden; }
+  .zoom { position: absolute; inset: 0; }
+  .screen img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .phone { position: absolute; left: 1420px; top: 118px; width: 368px; padding: 15px; border-radius: 58px; background: var(--ink); box-shadow: 0 40px 80px -40px rgba(24, 27, 25, 0.5); }
+  .phone .screen { border-radius: 44px; }
+  .who-tag { position: absolute; font-size: 18px; color: var(--muted); }
+  .who-tag b { color: var(--ink); font-weight: 600; }
+  .ring { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; border: 4px solid var(--accent); opacity: 0; }
+  .dot { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: var(--live); box-shadow: 0 0 0 8px rgba(22, 132, 91, 0.18); opacity: 0; }
+  .packet-label { position: absolute; padding: 6px 12px; border-radius: 6px; background: var(--ink); color: #fff; font-size: 14px; opacity: 0; white-space: nowrap; }
+  #caption { position: absolute; left: 110px; top: 945px; display: flex; align-items: baseline; gap: 24px; }
+  #caption .step { font-size: 22px; color: var(--accent); }
+  #caption .text { font-size: 40px; font-weight: 600; letter-spacing: -0.02em; }
+  #caption .sub { font-size: 26px; color: var(--muted); font-weight: 400; margin-left: 12px; letter-spacing: 0; }
+
+  #built { left: 110px; top: 150px; font-size: 88px; font-weight: 600; letter-spacing: -0.04em; }
+  .card { position: absolute; top: 430px; width: 540px; height: 420px; padding: 44px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .card .k { font-size: 18px; color: var(--muted); }
+  .card h3 { margin-top: 28px; font-size: 48px; letter-spacing: -0.03em; font-weight: 600; }
+  .card p { margin-top: 18px; font-size: 28px; line-height: 1.4; color: var(--muted); }
+  .card .big { position: absolute; left: 44px; bottom: 40px; font-family: "Geist Mono"; font-size: 22px; color: var(--live); }
+  .card .bar { position: absolute; left: 0; top: 0; height: 5px; background: var(--accent); }
+
+  #end-brand { left: 0; right: 0; top: 330px; display: flex; justify-content: center; align-items: center; gap: 24px; }
+  #end-brand .logo { width: 96px; height: 96px; font-size: 38px; border-radius: 20px; }
+  #end-brand .name { font-size: 80px; font-weight: 600; letter-spacing: -0.04em; }
+  #end-tag { left: 0; right: 0; top: 500px; text-align: center; font-size: 48px; color: var(--muted); letter-spacing: -0.02em; }
+  #end-url { left: 0; right: 0; top: 640px; text-align: center; font-size: 30px; text-transform: none; letter-spacing: 0; }
+  #end-event { left: 0; right: 0; top: 920px; text-align: center; font-size: 20px; color: var(--muted); }
+  #progress { position: absolute; left: 0; bottom: 0; height: 4px; background: var(--ink); }
+</style>
+</head>
+<body>
+<div class="grid"></div>
+
+<section class="scene" id="s1">
+  <div class="frame-label mono">Supabase Builder Day · Seoul</div>
+  <div id="type" class="abs"><span id="typed"></span><span id="caret"></span></div>
+</section>
+
+<section class="scene" id="s2">
+  <div class="frame-label mono">How finding help works today</div>
+  <div id="bubbles"></div>
+  <div id="lost" class="abs">Lost in the scroll.</div>
+</section>
+
+<section class="scene" id="s3">
+  <div id="brand" class="abs"><span class="logo">H/</span><span class="name">Human API</span></div>
+  <div id="headline" class="abs"></div>
+</section>
+
+<section class="scene" id="s4">
+  <div class="who-tag" style="left: 110px; top: 92px"><b>Minji</b> · needs help · laptop</div>
+  <div class="who-tag" style="left: 1420px; top: 80px"><b>Jun</b> · can help · phone</div>
+  <div class="window" id="desk">
+    <div class="chrome"><i></i><i></i><i></i><span class="url">human-api</span></div>
+    <div class="screen" style="height: 700px"><div class="zoom" id="desk-screen"></div></div>
+  </div>
+  <div class="phone" id="phone"><div class="screen" style="height: 731px"><div class="zoom" id="phone-screen"></div></div></div>
+  <div class="ring" id="ring"></div>
+  <div class="dot" id="dot"></div>
+  <div class="packet-label mono" id="packet-label"></div>
+  <div id="caption"><span class="step mono" id="cap-step"></span><span class="text" id="cap-text"></span></div>
+</section>
+
+<section class="scene" id="s5">
+  <div class="frame-label mono">Under the hood</div>
+  <div id="built" class="abs">Built on Supabase.</div>
+  <div class="card" style="left: 110px"><div class="bar"></div><div class="k mono">Auth</div><h3>Anonymous sign-in</h3><p>A name, not an account. No email, no password, session kept on the device.</p></div>
+  <div class="card" style="left: 690px"><div class="bar"></div><div class="k mono">Postgres</div><h3>Row Level Security</h3><p>Every rule lives in the database: only owners accept, nobody reads other people's requests.</p><div class="big">28/28 policy checks pass</div></div>
+  <div class="card" style="left: 1270px"><div class="bar"></div><div class="k mono">Realtime</div><h3>Postgres Changes</h3><p>New posts, requests and answers reach every phone in the room without a refresh.</p></div>
+</section>
+
+<section class="scene" id="s6">
+  <div id="end-brand" class="abs"><span class="logo">H/</span><span class="name">Human API</span></div>
+  <div id="end-tag" class="abs">People are the missing API.</div>
+  <div id="end-url" class="abs mono"></div>
+  <div id="end-event" class="abs mono">Supabase Builder Day · Seoul</div>
+</section>
+
+<div id="progress"></div>
+
+<script>
+  // Every frame is a pure function of t, so renders are frame-exact.
+  const DURATION = 45;
+  const params = new URLSearchParams(location.search);
+  document.getElementById("end-url").textContent = params.get("url") ?? "github.com/AzizbekSharifov/human-api";
+
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const p = (t, a, b) => clamp((t - a) / (b - a));
+  const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+  const easeInOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+  const windowed = (t, a, b, fadeIn = 0.4, fadeOut = 0.4) => Math.min(p(t, a, a + fadeIn), 1 - p(t, b - fadeOut, b));
+  const $ = (id) => document.getElementById(id);
+
+  const LINE = "People are the missing API.";
+
+  const ASKS = [
+    ["#general", "anyone here good with RLS policies?"],
+    ["#help", "my realtime subscription isn't firing"],
+    ["#general", "can someone look at my landing page"],
+    ["#help", "how do I index this postgres query"],
+    ["#random", "who knows Vercel env vars"],
+    ["#help", "need a designer for 10 minutes"],
+    ["#general", "is anyone free to pair on auth?"],
+    ["#help", "docker build keeps failing"],
+    ["#general", "RLS again... anyone??"],
+    ["#help", "pgvector or something else?"],
+    ["#random", "still stuck on the deploy"],
+    ["#help", "does anyone know Edge Functions"],
+  ];
+  const bubbleEls = ASKS.map(([who, text]) => {
+    const el = document.createElement("div");
+    el.className = "bubble";
+    el.innerHTML = `<span class="who">${who}</span>${text}`;
+    $("bubbles").appendChild(el);
+    return el;
+  });
+
+  const WORDS = "The person who can unblock you is in this room.".split(" ");
+  $("headline").innerHTML = WORDS.map((w) => `<span class="w">${w}</span>`).join("");
+  const wordEls = [...document.querySelectorAll("#headline .w")];
+
+  const DESK = [["desk-form", 13.6], ["desk-posted", 17.4], ["desk-incoming", 22.2], ["desk-connected", 25.6]];
+  const PHONE = [["phone-feed-before", 13.6], ["phone-feed-new", 18.2], ["phone-requested", 21.4], ["phone-connected", 26.4]];
+  const mkImgs = (list, host) =>
+    list.map(([name]) => {
+      const img = new Image();
+      img.src = `captures/${name}.png`;
+      $(host).appendChild(img);
+      return img;
+    });
+  const deskImgs = mkImgs(DESK, "desk-screen");
+  const phoneImgs = mkImgs(PHONE, "phone-screen");
+
+  // Screen origins on the stage, and CSS-px to stage-px scale of each capture.
+  const DESK_BOX = { x: 111, y: 171, scale: 1120 / 1440 };
+  const PHONE_BOX = { x: 1435, y: 133, scale: 338 / 390 };
+  let META = {};
+  const TAPS = [
+    { at: 16.8, shot: "desk-form", box: DESK_BOX },
+    { at: 20.8, shot: "phone-feed-new", box: PHONE_BOX },
+    { at: 25.0, shot: "desk-incoming", box: DESK_BOX },
+  ];
+  const DESK_C = { x: 1180, y: 300 };
+  const PHONE_C = { x: 1470, y: 300 };
+  const PACKETS = [
+    { a: 17.4, b: 18.2, from: DESK_C, to: PHONE_C, label: "INSERT posts" },
+    { a: 21.4, b: 22.2, from: PHONE_C, to: DESK_C, label: "INSERT connections" },
+    { a: 25.6, b: 26.4, from: DESK_C, to: PHONE_C, label: "UPDATE accepted" },
+  ];
+  const CAPTIONS = [
+    [13.6, "01", "Minji asks for help.", "No sign-up, just a name."],
+    [17.4, "02", "Jun sees it instantly.", "Supabase Realtime, no refresh."],
+    [20.8, "03", "Jun offers to help.", "Minji is notified live."],
+    [25.0, "04", "Accepted.", "Both know who to find, and where."],
+  ];
+
+  function showSequence(imgs, list, t) {
+    imgs.forEach((img, i) => {
+      const start = list[i][1];
+      const next = list[i + 1]?.[1];
+      const fadeIn = i === 0 ? 1 : p(t, start, start + 0.35);
+      const fadeOut = next === undefined ? 0 : p(t, next, next + 0.35);
+      img.style.opacity = Math.min(fadeIn, 1 - fadeOut);
+    });
+  }
+
+  // Push in around the tapped control; the tap point stays fixed so rings line up.
+  function zoomTo(id, list, box, t, amount) {
+    let z = 1, origin = "50% 50%";
+    list.forEach(([name, start], i) => {
+      const m = META[name];
+      const next = list[i + 1]?.[1] ?? 31.2;
+      if (!m || t < start || t >= next) return;
+      z = 1 + amount * easeInOut(p(t, start + 0.4, start + 1.8)) * (1 - easeInOut(p(t, next - 0.5, next)));
+      origin = `${m.x * box.scale}px ${m.y * box.scale}px`;
+    });
+    const el = $(id);
+    el.style.transformOrigin = origin;
+    el.style.transform = `scale(${z})`;
+  }
+
+  function renderFrame(t) {
+    $("s1").style.opacity = windowed(t, 0, 4.2, 0.3, 0.5);
+    $("typed").textContent = LINE.slice(0, Math.round(LINE.length * p(t, 0.4, 2.6)));
+    $("caret").style.opacity = t < 2.6 || Math.floor(t * 2.5) % 2 === 0 ? 1 : 0;
+
+    $("s2").style.opacity = windowed(t, 4.0, 9.8, 0.3, 0.5);
+    const blur = 14 * easeInOut(p(t, 8.0, 8.8));
+    bubbleEls.forEach((el, i) => {
+      const age = t - (4.2 + i * 0.32);
+      const x = 160 + (i % 3) * 560 + ((i * 97) % 120);
+      const y = 1100 - age * 300 - (i % 2) * 40;
+      el.style.transform = `translate(${x}px, ${y}px)`;
+      el.style.opacity = age < 0 ? 0 : Math.min(p(age, 0, 0.25), clamp((y + 60) / 400));
+      el.style.filter = `blur(${blur}px)`;
+    });
+    const lost = easeOut(p(t, 8.3, 8.9));
+    $("lost").style.opacity = lost;
+    $("lost").style.transform = `translateY(${(1 - lost) * 30}px)`;
+
+    $("s3").style.opacity = windowed(t, 9.8, 13.6, 0.3, 0.5);
+    const b = easeOut(p(t, 9.9, 10.7));
+    $("brand").style.opacity = b;
+    $("brand").style.transform = `scale(${0.85 + 0.15 * b})`;
+    wordEls.forEach((w, i) => {
+      const k = easeOut(p(t, 10.8 + i * 0.12, 11.3 + i * 0.12));
+      w.style.opacity = k;
+      w.style.transform = `translateY(${(1 - k) * 24}px)`;
+    });
+
+    $("s4").style.opacity = windowed(t, 13.6, 31.2, 0.3, 0.6);
+    const enter = easeOut(p(t, 13.6, 14.4));
+    $("desk").style.transform = `translateY(${(1 - enter) * 60}px)`;
+    $("phone").style.transform = `translateY(${(1 - enter) * 90}px)`;
+    showSequence(deskImgs, DESK, t);
+    showSequence(phoneImgs, PHONE, t);
+    zoomTo("desk-screen", DESK, DESK_BOX, t, 0.32);
+    zoomTo("phone-screen", PHONE, PHONE_BOX, t, 0.15);
+
+    const ring = $("ring");
+    ring.style.opacity = 0;
+    for (const tap of TAPS) {
+      const k = p(t, tap.at - 0.1, tap.at + 0.6);
+      const m = META[tap.shot];
+      if (k > 0 && k < 1 && m) {
+        ring.style.left = `${tap.box.x + m.x * tap.box.scale}px`;
+        ring.style.top = `${tap.box.y + m.y * tap.box.scale}px`;
+        ring.style.opacity = 1 - k;
+        ring.style.transform = `scale(${1 + k * 2.2})`;
+      }
+    }
+
+    const dot = $("dot"), label = $("packet-label");
+    dot.style.opacity = 0;
+    label.style.opacity = 0;
+    for (const pk of PACKETS) {
+      const k = p(t, pk.a, pk.b);
+      if (k > 0 && k < 1) {
+        const e = easeInOut(k);
+        const x = pk.from.x + (pk.to.x - pk.from.x) * e;
+        const y = pk.from.y + (pk.to.y - pk.from.y) * e - Math.sin(e * Math.PI) * 120;
+        const o = Math.min(1, Math.sin(k * Math.PI) * 3);
+        dot.style.left = `${x}px`;
+        dot.style.top = `${y}px`;
+        dot.style.opacity = o;
+        label.textContent = pk.label;
+        label.style.left = `${x - 80}px`;
+        label.style.top = `${y - 56}px`;
+        label.style.opacity = o;
+      }
+    }
+
+    const cap = [...CAPTIONS].reverse().find((c) => t >= c[0]) ?? CAPTIONS[0];
+    const ck = easeOut(p(t, cap[0], cap[0] + 0.4));
+    $("cap-step").textContent = `${cap[1]} / 04`;
+    $("cap-text").innerHTML = `${cap[2]}<span class="sub">${cap[3]}</span>`;
+    $("caption").style.opacity = ck;
+    $("caption").style.transform = `translateY(${(1 - ck) * 16}px)`;
+
+    $("s5").style.opacity = windowed(t, 31.2, 39.2, 0.4, 0.5);
+    const bt = easeOut(p(t, 31.4, 32.2));
+    $("built").style.opacity = bt;
+    $("built").style.transform = `translateY(${(1 - bt) * 24}px)`;
+    document.querySelectorAll("#s5 .card").forEach((c, i) => {
+      const k = easeOut(p(t, 32.2 + i * 0.35, 33.0 + i * 0.35));
+      c.style.opacity = k;
+      c.style.transform = `translateY(${(1 - k) * 50}px)`;
+      c.querySelector(".bar").style.width = `${100 * easeInOut(p(t, 33.2 + i * 0.35, 35 + i * 0.35))}%`;
+    });
+
+    $("s6").style.opacity = p(t, 39.2, 39.8);
+    const e1 = easeOut(p(t, 39.4, 40.2)), e2 = easeOut(p(t, 40.2, 41)), e3 = easeOut(p(t, 41, 41.8));
+    $("end-brand").style.opacity = e1;
+    $("end-brand").style.transform = `scale(${0.9 + 0.1 * e1})`;
+    $("end-tag").style.opacity = e2;
+    $("end-url").style.opacity = e3;
+    $("end-event").style.opacity = e3;
+
+    $("progress").style.width = `${(t / DURATION) * 100}%`;
+  }
+
+  window.DURATION = DURATION;
+  window.renderFrame = renderFrame;
+  window.ready = Promise.all([
+    document.fonts.ready,
+    fetch("captures/meta.json").then((r) => r.json()).then((m) => (META = m)).catch(() => {}),
+    ...[...document.images].map((img) => img.decode().catch(() => {})),
+  ]).then(() => renderFrame(Number(params.get("t") ?? 0)));
+</script>
+</body>
+</html>
