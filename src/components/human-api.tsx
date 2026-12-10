@@ -119,7 +119,6 @@ function Board({ userId, profile, saveName }: { userId: string; profile: Profile
     onConnectionUpdate: (row) => {
       if (row.initiator_id !== userId) return;
       if (row.status === "accepted") {
-        pushToast({ tone: "success", title: "Request accepted", body: "Open the details to see who to meet." });
         setOpenConnectionId(row.id);
       } else if (row.status === "declined") {
         pushToast({ tone: "info", title: "Request declined", body: "No worries. Try another match in the feed." });
@@ -222,7 +221,6 @@ function Board({ userId, profile, saveName }: { userId: string; profile: Profile
       if (error) {
         pushToast({ tone: "error", title: "Could not update request", body: error.message });
       } else if (status === "accepted") {
-        pushToast({ tone: "success", title: `Connected with ${c.initiator?.display_name ?? "participant"}` });
         setOpenConnectionId(c.id);
       } else {
         pushToast({ tone: "info", title: "Request declined" });
@@ -259,7 +257,7 @@ function Board({ userId, profile, saveName }: { userId: string; profile: Profile
       </header>
 
       <main className="mx-auto max-w-[1200px] px-4 sm:px-6">
-        <section className="border-b border-line py-8 sm:py-12">
+        <section className={cx("border-b border-line py-8 sm:py-12", view === "activity" && "hidden lg:block")}>
           <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-muted">
             <span className="sm:hidden">Seoul Builder Day · </span>People are the missing API
           </p>
