@@ -81,10 +81,10 @@ export function PostCard({
           confirmClose ? (
             <>
               <span className="mr-auto text-[13px] text-muted">Close this post? It leaves the feed.</span>
-              <button className={cx(btn.base, btn.ghost, "h-9")} onClick={() => setConfirmClose(false)}>
+              <button className={cx(btn.base, btn.md, btn.ghost, btn.sm)} onClick={() => setConfirmClose(false)}>
                 Cancel
               </button>
-              <button className={cx(btn.base, btn.danger, "h-9")} disabled={busy} onClick={() => actions.onClose(post)}>
+              <button className={cx(btn.base, btn.md, btn.danger, btn.sm)} disabled={busy} onClick={() => actions.onClose(post)}>
                 {busy ? <LoaderCircle className="size-4 animate-spin" /> : <XCircle className="size-4" />}
                 Close post
               </button>
@@ -92,11 +92,11 @@ export function PostCard({
           ) : (
             <>
               <span className="mr-auto font-mono text-[11px] uppercase tracking-[0.06em] text-muted">Your post</span>
-              <button className={cx(btn.base, btn.ghost, "h-9")} onClick={() => actions.onEdit(post)}>
+              <button className={cx(btn.base, btn.md, btn.ghost, btn.sm)} onClick={() => actions.onEdit(post)}>
                 <Pencil className="size-4" />
                 Edit
               </button>
-              <button className={cx(btn.base, btn.outline, "h-9")} onClick={() => setConfirmClose(true)}>
+              <button className={cx(btn.base, btn.md, btn.outline, btn.sm)} onClick={() => setConfirmClose(true)}>
                 Close
               </button>
             </>
@@ -105,7 +105,7 @@ export function PostCard({
           <RequestState connection={myRequest} onOpen={actions.onOpenConnection} />
         ) : (
           <button
-            className={cx(btn.base, post.kind === "need" ? btn.accent : btn.ink, "w-full sm:ml-auto sm:w-auto")}
+            className={cx(btn.base, btn.md, post.kind === "need" ? btn.accent : btn.ink, "w-full sm:ml-auto sm:w-auto")}
             disabled={busy}
             onClick={() => actions.onConnect(post)}
           >
@@ -127,7 +127,7 @@ export function PostCard({
 function RequestState({ connection, onOpen }: { connection: Connection; onOpen: (c: Connection) => void }) {
   if (connection.status === "accepted")
     return (
-      <button className={cx(btn.base, "h-9 w-full bg-live text-white hover:bg-[#127050] sm:ml-auto sm:w-auto")} onClick={() => onOpen(connection)}>
+      <button className={cx(btn.base, btn.sm, "w-full bg-live text-white hover:bg-[#127050] sm:ml-auto sm:w-auto")} onClick={() => onOpen(connection)}>
         <Check className="size-4" />
         Connected · view details
       </button>

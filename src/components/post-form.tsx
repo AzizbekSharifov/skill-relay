@@ -166,7 +166,7 @@ export function PostForm({
         <p className="text-[13px] text-muted">
           Posting as <span className="font-medium text-ink">{postingAs}</span>. Expires after 4 hours.
         </p>
-        <button type="submit" disabled={busy} className={cx(btn.base, draft.kind === "need" ? btn.ink : btn.accent, "w-full sm:w-auto")}>
+        <button type="submit" disabled={busy} className={cx(btn.base, btn.md, draft.kind === "need" ? btn.ink : btn.accent, "w-full sm:w-auto")}>
           {busy && <LoaderCircle className="size-4 animate-spin" />}
           {submitLabel}
         </button>

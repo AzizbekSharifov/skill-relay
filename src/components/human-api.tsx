@@ -271,10 +271,10 @@ function Board({ userId, profile, saveName }: { userId: string; profile: Profile
             you meet in person.
           </p>
           <div className="mt-6 grid grid-cols-2 gap-2 sm:flex sm:gap-3">
-            <button className={cx(btn.base, btn.ink, "h-12 px-5 text-[15px]")} onClick={() => setForm({ mode: "create", kind: "need" })}>
+            <button className={cx(btn.base, btn.md, btn.ink, btn.lg)} onClick={() => setForm({ mode: "create", kind: "need" })}>
               <LifeBuoy className="size-4" />I need help
             </button>
-            <button className={cx(btn.base, btn.accent, "h-12 px-5 text-[15px]")} onClick={() => setForm({ mode: "create", kind: "offer" })}>
+            <button className={cx(btn.base, btn.md, btn.accent, btn.lg)} onClick={() => setForm({ mode: "create", kind: "offer" })}>
               <Hand className="size-4" />I can help
             </button>
           </div>
@@ -372,7 +372,7 @@ function Board({ userId, profile, saveName }: { userId: string; profile: Profile
                 <div className="rounded-lg border border-danger/30 bg-surface p-5">
                   <p className="text-sm font-medium text-danger">Could not load the feed</p>
                   <p className="mt-1 text-[13px] text-muted">{posts.error}</p>
-                  <button className={cx(btn.base, btn.outline, "mt-3 h-9")} onClick={() => fetchPosts()}>
+                  <button className={cx(btn.base, btn.md, btn.outline, btn.sm, "mt-3")} onClick={() => fetchPosts()}>
                     <RefreshCw className="size-4" />
                     Retry
                   </button>
@@ -383,7 +383,7 @@ function Board({ userId, profile, saveName }: { userId: string; profile: Profile
                   <p className="mx-auto mt-1.5 max-w-sm text-sm text-muted">
                     Be the first. Post what you&apos;re stuck on, or a skill you could share for fifteen minutes.
                   </p>
-                  <button className={cx(btn.base, btn.outline, "mt-4")} onClick={() => setForm({ mode: "create", kind: "need" })}>
+                  <button className={cx(btn.base, btn.md, btn.outline, "mt-4")} onClick={() => setForm({ mode: "create", kind: "need" })}>
                     <Plus className="size-4" />
                     Create the first post
                   </button>
@@ -395,12 +395,12 @@ function Board({ userId, profile, saveName }: { userId: string; profile: Profile
                     Post it yourself and the right person can find you when they arrive.
                   </p>
                   <div className="mt-4 flex justify-center gap-2">
-                    <button className={cx(btn.base, btn.ghost)} onClick={clearFilters}>
+                    <button className={cx(btn.base, btn.md, btn.ghost)} onClick={clearFilters}>
                       <X className="size-4" />
                       Clear filters
                     </button>
                     <button
-                      className={cx(btn.base, btn.outline)}
+                      className={cx(btn.base, btn.md, btn.outline)}
                       onClick={() => setForm({ mode: "create", kind: kindFilter === "offer" ? "offer" : "need" })}
                     >
                       <Plus className="size-4" />

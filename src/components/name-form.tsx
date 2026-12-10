@@ -48,7 +48,7 @@ export function NameForm({
         />
       </label>
       {error && <p className="text-sm text-danger">{error}</p>}
-      <button type="submit" disabled={busy || !trimmed} className={cx(btn.base, btn.ink, "w-full")}>
+      <button type="submit" disabled={busy || !trimmed} className={cx(btn.base, btn.md, btn.ink, "w-full")}>
         {busy ? <LoaderCircle className="size-4 animate-spin" /> : <ArrowRight className="size-4" />}
         {submitLabel}
       </button>

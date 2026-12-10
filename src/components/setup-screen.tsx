@@ -38,11 +38,11 @@ export function SetupScreen({ problem, message, onReset }: { problem: SetupProbl
       </ol>
       <pre className="mt-5 overflow-x-auto rounded-md border border-line bg-surface p-3 font-mono text-[12px] text-muted">{message}</pre>
       <div className="mt-5 flex gap-2">
-        <button className={cx(btn.base, btn.ink)} onClick={() => window.location.reload()}>
+        <button className={cx(btn.base, btn.md, btn.ink)} onClick={() => window.location.reload()}>
           Reload
         </button>
         {problem === "other" && (
-          <button className={cx(btn.base, btn.outline)} onClick={onReset}>
+          <button className={cx(btn.base, btn.md, btn.outline)} onClick={onReset}>
             Start a new session
           </button>
         )}

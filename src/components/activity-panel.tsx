@@ -76,11 +76,11 @@ export function ActivityPanel({
               </p>
               <p className="mt-1 font-mono text-[11px] text-muted">{relativeTime(c.created_at, now)}</p>
               <div className="mt-2.5 grid grid-cols-2 gap-2">
-                <button className={cx(btn.base, btn.outline, "h-9")} disabled={busy.has(c.id)} onClick={() => onRespond(c, "declined")}>
+                <button className={cx(btn.base, btn.md, btn.outline, btn.sm)} disabled={busy.has(c.id)} onClick={() => onRespond(c, "declined")}>
                   <X className="size-4" />
                   Decline
                 </button>
-                <button className={cx(btn.base, btn.accent, "h-9")} disabled={busy.has(c.id)} onClick={() => onRespond(c, "accepted")}>
+                <button className={cx(btn.base, btn.md, btn.accent, btn.sm)} disabled={busy.has(c.id)} onClick={() => onRespond(c, "accepted")}>
                   {busy.has(c.id) ? <LoaderCircle className="size-4 animate-spin" /> : <Check className="size-4" />}
                   Accept
                 </button>

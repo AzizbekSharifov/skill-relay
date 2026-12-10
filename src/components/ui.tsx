@@ -9,7 +9,11 @@ import type { PostKind } from "@/lib/types";
 export const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
 export const btn = {
-  base: "inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50 h-10 px-4",
+  base: "inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50",
+  md: "h-10 px-4",
+  sm: "h-9 px-3",
+  lg: "h-12 px-5 text-[15px]",
+  icon: "size-9",
   ink: "bg-ink text-white hover:bg-[#2c312e]",
   accent: "bg-accent text-white hover:bg-accent-hover",
   outline: "border border-line bg-surface text-ink hover:border-line-strong hover:bg-[#fbfbf9]",
@@ -86,7 +90,7 @@ export function Modal({
           <h2 id={titleId} className="text-[15px] font-semibold tracking-tight">
             {title}
           </h2>
-          <button onClick={onClose} className={cx(btn.base, btn.ghost, "size-9 px-0")} aria-label="Close">
+          <button onClick={onClose} className={cx(btn.base, btn.icon, btn.ghost)} aria-label="Close">
             <X className="size-4" />
           </button>
         </div>
