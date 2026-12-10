@@ -79,7 +79,7 @@ export function useLiveData(enabled: boolean, handlers: LiveHandlers) {
     fetchPosts();
     fetchConnections();
     const channel = client
-      .channel("human-api-live")
+      .channel("skill-relay-live")
       .on("postgres_changes", { event: "*", schema: "public", table: "posts" }, () => {
         schedule("posts");
         schedule("connections");

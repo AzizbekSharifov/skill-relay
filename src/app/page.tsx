@@ -1,5 +1,5 @@
-import { HumanApi } from "@/components/human-api";
+import { SkillRelay } from "@/components/skill-relay";
 
 export default function Page() {
-  return <HumanApi />;
+  return <SkillRelay />;
 }

@@ -1,6 +1,6 @@
-# Human API
+# Skill Relay
 
-People are the missing API. A live board for Supabase Builder Day: Seoul where participants post what they need help with or what they can help with, request a connection, and meet in person.
+Stuck? Pass it to someone who knows. A live board for Supabase Builder Day: Seoul where participants post what they need help with or what they can help with, request a connection, and meet in person.
 
 Built with Next.js (App Router), Tailwind CSS and Supabase (Postgres, Row Level Security, Realtime, anonymous auth).
 

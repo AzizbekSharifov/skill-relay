@@ -1,4 +1,4 @@
-// Renders video/index.html frame by frame into video/out/human-api-demo.mp4.
+// Renders video/index.html frame by frame into video/out/skill-relay-demo.mp4.
 // Usage: node video/scripts/render.mjs [--stills 2,15,30] [--url https://...]
 import { chromium } from "playwright";
 import { spawn } from "node:child_process";
@@ -44,7 +44,7 @@ if (stills) {
   console.log("stills written to", OUT);
 } else {
   const duration = await page.evaluate(() => window.DURATION);
-  const target = join(OUT, "human-api-demo.mp4");
+  const target = join(OUT, "skill-relay-demo.mp4");
   const ff = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(FPS), "-i", "-",
     "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-pix_fmt", "yuv420p", "-movflags", "+faststart", target], { stdio: ["pipe", "inherit", "inherit"] });
   const frames = Math.round(duration * FPS);

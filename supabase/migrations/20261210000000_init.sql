@@ -1,4 +1,4 @@
--- Human API schema: profiles, posts, connections with RLS and Realtime.
+-- Skill Relay schema: profiles, posts, connections with RLS and Realtime.
 
 create table public.profiles (
   id uuid primary key references auth.users (id) on delete cascade,

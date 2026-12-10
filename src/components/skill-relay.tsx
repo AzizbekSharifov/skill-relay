@@ -16,7 +16,7 @@ import { PostForm } from "./post-form";
 import { SetupScreen } from "./setup-screen";
 import { btn, cx, field, LiveIndicator, Modal, Toaster, type Toast } from "./ui";
 
-export function HumanApi() {
+export function SkillRelay() {
   const { state, saveName, resetSession } = useSession();
 
   if (state.phase === "loading") return <BootScreen />;
@@ -28,7 +28,7 @@ export function HumanApi() {
 function Logo() {
   return (
     <span className="flex size-7 items-center justify-center rounded-md bg-ink font-mono text-[12px] font-semibold text-white" aria-hidden>
-      H/
+      S/
     </span>
   );
 }
@@ -46,7 +46,7 @@ function Welcome({ onSave }: { onSave: (name: string) => Promise<void> }) {
     <div className="mx-auto flex min-h-dvh max-w-md flex-col justify-center px-5 py-12">
       <div className="flex items-center gap-2.5">
         <Logo />
-        <span className="font-semibold tracking-tight">Human API</span>
+        <span className="font-semibold tracking-tight">Skill Relay</span>
         <span className="border-l border-line pl-2.5 font-mono text-[11px] uppercase tracking-[0.08em] text-muted">Seoul Builder Day</span>
       </div>
       <h1 className="mt-10 text-3xl font-semibold leading-tight tracking-[-0.03em]">
@@ -239,7 +239,7 @@ function Board({ userId, profile, saveName }: { userId: string; profile: Profile
       <header className="sticky top-0 z-30 border-b border-line bg-bg">
         <div className="mx-auto flex h-14 max-w-[1200px] items-center gap-3 px-4 sm:px-6">
           <Logo />
-          <span className="font-semibold tracking-tight">Human API</span>
+          <span className="font-semibold tracking-tight">Skill Relay</span>
           <span className="hidden border-l border-line pl-3 font-mono text-[11px] uppercase tracking-[0.08em] text-muted sm:inline">
             Seoul Builder Day
           </span>
@@ -259,7 +259,7 @@ function Board({ userId, profile, saveName }: { userId: string; profile: Profile
       <main className="mx-auto max-w-[1200px] px-4 sm:px-6">
         <section className={cx("border-b border-line py-8 sm:py-12", view === "activity" && "hidden lg:block")}>
           <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-muted">
-            <span className="sm:hidden">Seoul Builder Day · </span>People are the missing API
+            <span className="sm:hidden">Seoul Builder Day · </span>Stuck? Pass it to someone who knows
           </p>
           <h1 className="mt-3 max-w-[20ch] text-[32px] font-semibold leading-[1.05] tracking-[-0.035em] sm:text-5xl">
             The person who can unblock you is in this room.

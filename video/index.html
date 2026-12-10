@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<title>Human API demo</title>
+<title>Skill Relay demo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=block" rel="stylesheet" />
 <style>
@@ -25,7 +25,7 @@
   .frame-label { position: absolute; top: 48px; left: 110px; font-size: 18px; color: var(--muted); }
   .logo { display: inline-flex; align-items: center; justify-content: center; background: var(--ink); color: #fff; font-family: "Geist Mono"; font-weight: 600; }
 
-  #type { left: 0; right: 0; top: 440px; text-align: center; font-size: 104px; font-weight: 600; letter-spacing: -0.04em; }
+  #type { left: 0; right: 0; top: 440px; text-align: center; font-size: 88px; font-weight: 600; letter-spacing: -0.04em; }
   #caret { display: inline-block; width: 6px; height: 96px; background: var(--accent); vertical-align: -12px; margin-left: 6px; }
 
   .bubble {
@@ -92,7 +92,7 @@
 </section>
 
 <section class="scene" id="s3">
-  <div id="brand" class="abs"><span class="logo">H/</span><span class="name">Human API</span></div>
+  <div id="brand" class="abs"><span class="logo">S/</span><span class="name">Skill Relay</span></div>
   <div id="headline" class="abs"></div>
 </section>
 
@@ -100,7 +100,7 @@
   <div class="who-tag" style="left: 110px; top: 92px"><b>Minji</b> · needs help · laptop</div>
   <div class="who-tag" style="left: 1420px; top: 80px"><b>Jun</b> · can help · phone</div>
   <div class="window" id="desk">
-    <div class="chrome"><i></i><i></i><i></i><span class="url">human-api</span></div>
+    <div class="chrome"><i></i><i></i><i></i><span class="url">skill-relay</span></div>
     <div class="screen" style="height: 700px"><div class="zoom" id="desk-screen"></div></div>
   </div>
   <div class="phone" id="phone"><div class="screen" style="height: 731px"><div class="zoom" id="phone-screen"></div></div></div>
@@ -119,8 +119,8 @@
 </section>
 
 <section class="scene" id="s6">
-  <div id="end-brand" class="abs"><span class="logo">H/</span><span class="name">Human API</span></div>
-  <div id="end-tag" class="abs">People are the missing API.</div>
+  <div id="end-brand" class="abs"><span class="logo">S/</span><span class="name">Skill Relay</span></div>
+  <div id="end-tag" class="abs">Stuck? Pass it to someone who knows.</div>
   <div id="end-url" class="abs mono"></div>
   <div id="end-event" class="abs mono">Supabase Builder Day · Seoul</div>
 </section>
@@ -131,7 +131,7 @@
   // Every frame is a pure function of t, so renders are frame-exact.
   const DURATION = 45;
   const params = new URLSearchParams(location.search);
-  document.getElementById("end-url").textContent = params.get("url") ?? "github.com/AzizbekSharifov/human-api";
+  document.getElementById("end-url").textContent = params.get("url") ?? "github.com/AzizbekSharifov/skill-relay";
 
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
   const p = (t, a, b) => clamp((t - a) / (b - a));
@@ -140,7 +140,7 @@
   const windowed = (t, a, b, fadeIn = 0.4, fadeOut = 0.4) => Math.min(p(t, a, a + fadeIn), 1 - p(t, b - fadeOut, b));
   const $ = (id) => document.getElementById(id);
 
-  const LINE = "People are the missing API.";
+  const LINE = "Stuck? Pass it to someone who knows.";
 
   const ASKS = [
     ["#general", "anyone here good with RLS policies?"],
