@@ -74,6 +74,7 @@ export function useLiveData(enabled: boolean, handlers: LiveHandlers) {
     if (!enabled || !supabase) return;
     const client = supabase;
     const pending = timers.current;
+    let active = true;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- setState runs after await
     fetchPosts();
     fetchConnections();
@@ -92,6 +93,7 @@ export function useLiveData(enabled: boolean, handlers: LiveHandlers) {
         handlersRef.current.onConnectionUpdate?.(payload.new as ConnectionRow);
       })
       .subscribe((status) => {
+        if (!active) return;
         if (status === "SUBSCRIBED") {
           setLive("live");
           // Catch up on anything missed while (re)connecting.
@@ -103,6 +105,7 @@ export function useLiveData(enabled: boolean, handlers: LiveHandlers) {
       });
 
     return () => {
+      active = false;
       clearTimeout(pending.posts);
       clearTimeout(pending.connections);
       client.removeChannel(channel);
